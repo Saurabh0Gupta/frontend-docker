@@ -1,0 +1,18 @@
+# Use Node.js for dev
+FROM node:18-alpine
+
+# Set working directory
+WORKDIR /app
+
+# Copy package.json and install dependencies
+COPY package*.json ./
+RUN npm install
+
+# Copy the rest of the app (optional, since we will mount it)
+COPY . .
+
+# Expose Angular dev server port
+EXPOSE 4200
+
+# Start Angular dev server
+CMD ["ng", "serve", "--host", "0.0.0.0", "--poll=2000"]
